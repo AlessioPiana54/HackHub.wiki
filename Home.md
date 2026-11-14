@@ -14,7 +14,7 @@ Questa wiki descrive il comportamento del codice del branch `main`: ruoli, fluss
 | Database | PostgreSQL 15 |
 | Frontend | Angular 17 (NgModule + lazy loading), RxJS 7.8, Angular Service Worker (PWA) |
 | Web server frontend | Nginx (alpine) con reverse proxy `/api/*` → backend |
-| Container / Deploy | Docker multi-stage, Docker Compose (dev e prod), Railway, Kubernetes (Minikube) |
+| Container / Deploy | Docker multi-stage, Docker Compose (dev e prod), Kubernetes (Minikube) |
 | CI/CD | GitHub Actions → GitHub Container Registry (GHCR) |
 | Test | JUnit 5 + Mockito + JaCoCo (backend), Karma + Jasmine (frontend) |
 

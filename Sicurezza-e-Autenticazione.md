@@ -97,7 +97,7 @@ Se il frontend passa dal proxy Nginx (stessa origine) il CORS non entra in gioco
 | Header | Valore |
 | :--- | :--- |
 | `Content-Security-Policy` | `default-src 'self' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self';` |
-| `Strict-Transport-Security` | `max-age=31536000; includeSubDomains`, inviato **solo** quando il proxy davanti imposta `X-Forwarded-Proto: https` (Railway, load balancer); su HTTP semplice l'header non viene inviato |
+| `Strict-Transport-Security` | `max-age=31536000; includeSubDomains`, inviato **solo** quando il proxy davanti imposta `X-Forwarded-Proto: https` (reverse proxy o load balancer con TLS); su HTTP semplice l'header non viene inviato |
 | `X-Frame-Options` | `SAMEORIGIN` |
 | `X-Content-Type-Options` | `nosniff` |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |
@@ -110,5 +110,4 @@ Al logout (`AuthService.clearAuth`) vengono svuotate le cache "dati" del service
 ## Segreti
 - Locale: `.env` (ignorato da git), template `.env.example.env`.
 - Kubernetes: `k8s/02-secrets.yaml` (in `.gitignore`), template `k8s/02-secrets.yaml.example`, che `kubectl apply -f k8s/` non applica.
-- Railway: variabili del servizio.
 - Il secret di comodo per lo sviluppo esiste solo nel profilo `dev` (`application-dev.properties`) e in `docker-compose.yml`; il profilo `prod` non ha default.

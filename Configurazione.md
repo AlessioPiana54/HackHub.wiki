@@ -30,7 +30,7 @@ app.cors.allowed-origins=${ALLOWED_ORIGINS:http://localhost:4200}
 | Log | `hackhub=DEBUG`, `org.hibernate.SQL=DEBUG` | `root=WARN`, `hackhub=INFO`, pattern su una riga |
 | HikariCP | default | `max 10`, `min-idle 2`, timeout 30 s, idle 10 min, max-lifetime 30 min, pool `HackHubPool` |
 
-> Su **Railway** e **Kubernetes** il profilo configurato è `dev` (ConfigMap e variabili Railway): lo schema è gestito da Hibernate. `docker-compose.prod.yml` usa `prod`: su un database vuoto Flyway applica `V1__initial_schema.sql` e Hibernate valida lo schema.
+> Su **Kubernetes** il profilo configurato è `dev` (ConfigMap): lo schema è gestito da Hibernate. `docker-compose.prod.yml` usa `prod`: su un database vuoto Flyway applica `V1__initial_schema.sql` e Hibernate valida lo schema.
 
 `META-INF/additional-spring-configuration-metadata.json` documenta le proprietà personalizzate (`jwt.*`, `app.cors.*`) per l'autocompletamento nell'IDE.
 
@@ -40,7 +40,7 @@ app.cors.allowed-origins=${ALLOWED_ORIGINS:http://localhost:4200}
 | Variabile | Default | Descrizione |
 | :--- | :--- | :--- |
 | `SPRING_PROFILES_ACTIVE` | `dev` | `dev` oppure `prod` |
-| `PORT` | `8080` | Porta HTTP (Railway la inietta) |
+| `PORT` | `8080` | Porta HTTP del backend |
 | `DB_URL` | `jdbc:postgresql://localhost:5432/hackhub` | URL JDBC |
 | `DB_USERNAME` | `hackhub` | Utente DB |
 | `DB_PASSWORD` | `hackhub` | Password DB |
@@ -52,7 +52,7 @@ app.cors.allowed-origins=${ALLOWED_ORIGINS:http://localhost:4200}
 | Variabile | Esempio | Descrizione |
 | :--- | :--- | :--- |
 | `BACKEND_URL` | `http://backend:8080` | Destinazione di `proxy_pass` per `/api/`, sostituita da `envsubst` all'avvio |
-| `PORT` | `8080` | Porta di ascolto di Nginx (Railway la inietta) |
+| `PORT` | `8080` | Porta di ascolto di Nginx |
 
 ### Fuso orario
 L'immagine del backend imposta `TZ=Europe/Rome` e `-Duser.timezone=Europe/Rome`: le date degli hackathon (senza fuso) sono confrontate con l'ora italiana.

@@ -1,12 +1,11 @@
 # Deploy
 
-Ambienti supportati:
+L'applicazione si esegue in locale. Ambienti supportati:
 
 | Ambiente | File | Profilo Spring | URL |
 | :--- | :--- | :--- | :--- |
 | Docker Compose (sviluppo) | `docker-compose.yml` | `dev` (default) | `http://localhost:4200` |
 | Docker Compose (produzione) | `docker-compose.prod.yml` | `prod` | `http://<host>` (porta 80) |
-| Railway (cloud) | Dockerfile dei due servizi | `dev` | `https://hackhub-frontend-production.up.railway.app` |
 | Kubernetes / Minikube | `k8s/*.yaml` | `dev` | `minikube service frontend -n hackhub` |
 
 ## Immagini Docker
@@ -50,37 +49,6 @@ Differenze rispetto al Compose di sviluppo:
 - limiti di risorse: postgres 1 CPU / 512 MB, backend 2 CPU / 768 MB, frontend 0.5 CPU / 128 MB.
 
 TLS non è gestito dal Compose: va messo davanti un reverse proxy o un load balancer con terminazione HTTPS, che imposti `X-Forwarded-Proto: https`. A quel punto Nginx invia anche l'header HSTS.
-
-## Railway
-
-```mermaid
-graph TD
-    User((Browser)) -->|HTTPS| Edge[Railway Edge]
-    Edge --> FE[HackHub-Frontend · Nginx :8080]
-    FE -->|rete privata *.railway.internal| BE[HackHub-Backend · Spring :8080]
-    BE -->|JDBC| DB[(PostgreSQL Railway)]
-```
-
-Tre servizi: **PostgreSQL**, **Backend** (Root Directory `Codice/app`), **Frontend** (Root Directory `Codice/frontend`).
-
-**Variabili del backend**
-
-| Variabile | Valore |
-| :--- | :--- |
-| `SPRING_PROFILES_ACTIVE` | `dev` |
-| `DB_URL` | `jdbc:postgresql://${{Postgres.PGHOST}}:5432/${{Postgres.PGDATABASE}}` |
-| `DB_USERNAME` | `${{Postgres.PGUSER}}` |
-| `DB_PASSWORD` | `${{Postgres.PGPASSWORD}}` |
-| `JWT_SECRET` | stringa casuale ≥ 64 caratteri |
-| `JWT_EXPIRATION` | `86400000` |
-| `ALLOWED_ORIGINS` | URL pubblico del frontend (con `https://`, senza `/` finale) |
-
-**Variabili del frontend**: `BACKEND_URL=http://<nome-backend>.railway.internal:8080` (Settings → Networking → Private Networking del backend).
-
-Note:
-- Railway inietta `PORT`: sia il backend (`server.port=${PORT:8080}`) sia Nginx (`listen ${PORT}`) la rispettano.
-- Railway termina TLS e imposta `X-Forwarded-Proto: https`, quindi Nginx invia l'header HSTS.
-- Il frontend raggiunge il backend sulla rete privata; il backend ha anche un URL pubblico (`hackhub-backend-production.up.railway.app`), che serve solo se si chiamano le API direttamente.
 
 ## Kubernetes (Minikube)
 

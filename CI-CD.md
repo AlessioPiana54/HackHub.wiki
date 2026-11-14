@@ -40,5 +40,5 @@ graph LR
 
 ## Note
 - Il tag con lo SHA del commit permette di risalire all'immagine esatta di una versione e di tornare indietro; `latest` punta sempre all'ultimo push su `main`.
-- Il deploy su Railway non passa dalla pipeline: Railway fa la build dal repository.
+- La pipeline non esegue alcun deploy: pubblica solo le immagini, che si possono usare per esempio su Kubernetes al posto di quelle costruite in locale.
 - Node 22 è usato sia in CI sia nel Dockerfile del frontend.

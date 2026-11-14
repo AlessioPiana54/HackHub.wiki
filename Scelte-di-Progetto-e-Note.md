@@ -18,7 +18,7 @@ Le password sono protette da BCrypt e la risposta al login non rivela se l'email
 **Evoluzione possibile**: un filtro con bucket per IP/email (es. Bucket4j) oppure un limite nel reverse proxy.
 
 ## Scheduler a istanza singola
-`HackathonScheduler` gira dentro il backend ogni minuto. Tutti gli ambienti previsti (Compose, Railway, Kubernetes) hanno **una replica** del backend, quindi il job viene eseguito una sola volta. `@Version` su `Hackathon` protegge comunque dagli aggiornamenti concorrenti.
+`HackathonScheduler` gira dentro il backend ogni minuto. Tutti gli ambienti previsti (Compose e Kubernetes) hanno **una replica** del backend, quindi il job viene eseguito una sola volta. `@Version` su `Hackathon` protegge comunque dagli aggiornamenti concorrenti.
 **Con più repliche**: un lock distribuito (es. ShedLock su PostgreSQL) oppure un job separato (CronJob Kubernetes).
 
 ## Date senza fuso orario
@@ -33,5 +33,5 @@ Quando l'ultimo membro (il leader) lascia un team che ha partecipato ad almeno u
 ## Pagamento del premio simulato
 `IPaymentManager` è implementato da `MockPaymentManager`, che registra l'operazione nel log. Per un pagamento reale basta un'altra implementazione dell'interfaccia (es. Stripe), senza toccare `HackathonService`.
 
-## Profilo `dev` sugli ambienti condivisi
-Railway e Kubernetes usano il profilo `dev`: lo schema è gestito da Hibernate (`ddl-auto=update`), comodo mentre il modello evolve. Il profilo `prod` (Flyway + `validate`) è pronto e usato da `docker-compose.prod.yml`. Per passare in produzione basta `SPRING_PROFILES_ACTIVE=prod`; ogni modifica dello schema va poi accompagnata da una migrazione `V<n>__*.sql`.
+## Profilo `dev` su Kubernetes
+Kubernetes usa il profilo `dev`: lo schema è gestito da Hibernate (`ddl-auto=update`), comodo mentre il modello evolve. Il profilo `prod` (Flyway + `validate`) è pronto e usato da `docker-compose.prod.yml`. Per passare in produzione basta `SPRING_PROFILES_ACTIVE=prod`; ogni modifica dello schema va poi accompagnata da una migrazione `V<n>__*.sql`.
