@@ -1,75 +1,75 @@
 # HackHub — Wiki
 
-**HackHub** è una piattaforma web per la gestione completa di hackathon: registrazione utenti, creazione di team, inviti, iscrizioni agli eventi, consegna dei progetti, valutazione da parte dei giudici, classifica, proclamazione del vincitore, richieste di supporto ai mentori e segnalazioni.
+**HackHub** is a web platform for end-to-end hackathon management: user registration, team creation, invitations, event registration, project submission, evaluation by judges, leaderboard, winner announcement, support requests to mentors, and reports.
 
-Questa wiki descrive il comportamento del codice del branch `main`: ruoli, flussi, API, architettura, deploy e test.
+This wiki describes the behavior of the code on the `main` branch: roles, flows, APIs, architecture, deployment, and testing.
 
 ---
 
-## Stack tecnologico
+## Tech stack
 
-| Livello | Tecnologia |
+| Layer | Technology |
 | :--- | :--- |
 | Backend | Java 21, Spring Boot 4.0.5 (Web MVC, Data JPA, Security, Actuator, Flyway), JJWT 0.12.3, springdoc-openapi 3.0.1 |
 | Database | PostgreSQL 15 |
 | Frontend | Angular 17 (NgModule + lazy loading), RxJS 7.8, Angular Service Worker (PWA) |
-| Web server frontend | Nginx (alpine) con reverse proxy `/api/*` → backend |
-| Container / Deploy | Docker multi-stage, Docker Compose (dev e prod), Kubernetes (Minikube) |
+| Frontend web server | Nginx (alpine) with reverse proxy `/api/*` → backend |
+| Containers / Deployment | Multi-stage Docker, Docker Compose (dev and prod), Kubernetes (Minikube) |
 | CI/CD | GitHub Actions → GitHub Container Registry (GHCR) |
-| Test | JUnit 5 + Mockito + JaCoCo (backend), Karma + Jasmine (frontend) |
+| Testing | JUnit 5 + Mockito + JaCoCo (backend), Karma + Jasmine (frontend) |
 
-## Struttura del repository
+## Repository structure
 
 ```
 HackHub/
 ├── Codice/
-│   ├── app/                 # Backend Spring Boot (Maven)
+│   ├── app/                 # Spring Boot backend (Maven)
 │   │   ├── src/main/java/hackhub/app/
-│   │   │   ├── Core/            # Entità, enum, builder
-│   │   │   ├── Application/     # Servizi, DTO, request, interfacce repository, UoW, strategie, scheduler
-│   │   │   ├── Infrastructure/  # JPA repository, UnitOfWork, sicurezza, JWT, BCrypt, seeder
-│   │   │   └── Presentation/    # Controller REST, validator, gestore eccezioni
-│   │   ├── src/main/resources/  # application*.properties, migrazioni Flyway
-│   │   └── src/test/            # Test unitari dei servizi
-│   └── frontend/            # SPA Angular + Nginx
-├── k8s/                     # Manifest Kubernetes
-├── .github/workflows/ci.yml # Pipeline CI/CD
-├── docker-compose.yml       # Stack di sviluppo
-├── docker-compose.prod.yml  # Stack di produzione
-├── .env.example.env         # Template variabili d'ambiente
-└── Visual Paradigm/         # Modelli UML (HackHub.vpp)
+│   │   │   ├── Core/            # Entities, enums, builders
+│   │   │   ├── Application/     # Services, DTOs, requests, repository interfaces, UoW, strategies, scheduler
+│   │   │   ├── Infrastructure/  # JPA repositories, UnitOfWork, security, JWT, BCrypt, seeder
+│   │   │   └── Presentation/    # REST controllers, validators, exception handler
+│   │   ├── src/main/resources/  # application*.properties, Flyway migrations
+│   │   └── src/test/            # Service unit tests
+│   └── frontend/            # Angular SPA + Nginx
+├── k8s/                     # Kubernetes manifests
+├── .github/workflows/ci.yml # CI/CD pipeline
+├── docker-compose.yml       # Development stack
+├── docker-compose.prod.yml  # Production stack
+├── .env.example.env         # Environment variable template
+└── Visual Paradigm/         # UML models (HackHub.vpp)
 ```
 
-## Indice della wiki
+## Wiki index
 
-### Concetti
-- [Panoramica e funzionalità](Panoramica-e-Funzionalità)
-- [Ruoli e permessi](Ruoli-e-Permessi)
-- [Ciclo di vita di un hackathon](Ciclo-di-Vita-Hackathon)
-- [Flussi funzionali](Flussi-Funzionali)
-- [Glossario](Glossario)
+### Concepts
+- [Overview and features](Overview-and-Features)
+- [Roles and permissions](Roles-and-Permissions)
+- [Hackathon lifecycle](Hackathon-Lifecycle)
+- [Functional flows](Functional-Flows)
+- [Glossary](Glossary)
 
 ### Backend
-- [Architettura](Architettura)
-- [Modello di dominio e database](Modello-di-Dominio-e-Database)
-- [API REST](API-REST)
-- [Sicurezza e autenticazione](Sicurezza-e-Autenticazione)
-- [Validazione e gestione errori](Validazione-e-Gestione-Errori)
+- [Architecture](Architecture)
+- [Domain model and database](Domain-Model-and-Database)
+- [REST API](REST-API)
+- [Security and authentication](Security-and-Authentication)
+- [Validation and error handling](Validation-and-Error-Handling)
 
 ### Frontend
-- [Frontend Angular](Frontend-Angular)
+- [Angular frontend](Angular-Frontend)
 
-### Operatività
-- [Configurazione](Configurazione)
-- [Installazione e sviluppo locale](Installazione-e-Sviluppo-Locale)
-- [Deploy](Deploy)
+### Operations
+- [Configuration](Configuration)
+- [Installation and local development](Installation-and-Local-Development)
+- [Deployment](Deployment)
 - [CI/CD](CI-CD)
-- [Test](Test)
-- [Scelte di progetto e note](Scelte-di-Progetto-e-Note)
+- [Testing](Testing)
+- [Design decisions and notes](Design-Decisions-and-Notes)
 
 ---
 
-## Avvio rapido
+## Quick start
 
 ```bash
 cp .env.example.env .env
@@ -79,11 +79,11 @@ docker compose up --build -d
 # Swagger:   http://localhost:8080/swagger-ui/index.html
 ```
 
-## Credenziali di test
+## Test credentials
 
-All'avvio, se la tabella `users` è vuota, `DataSeeder` crea questi utenti. Password per tutti: **`Test1234!`**
+On startup, if the `users` table is empty, `DataSeeder` creates these users. Password for all of them: **`Test1234!`**
 
-| Nome | Email | Ruolo |
+| Name | Email | Role |
 | :--- | :--- | :--- |
 | Mario Rossi | `mario@hackhub.it` | ORGANIZZATORE |
 | Luigi Verdi | `luigi@hackhub.it` | ORGANIZZATORE |
@@ -92,4 +92,4 @@ All'avvio, se la tabella `users` è vuota, `DataSeeder` crea questi utenti. Pass
 | Francesca Viola | `utente1@hackhub.it` | UTENTE_SENZA_TEAM |
 | Matteo Rosso | `utente2@hackhub.it` | UTENTE_SENZA_TEAM |
 
-> Ogni nuovo utente registrato dall'interfaccia riceve il ruolo `UTENTE_SENZA_TEAM`. Organizzatori, giudici e mentori esistono solo tramite seeding o inserimento diretto nel DB.
+> Every new user registered through the UI gets the `UTENTE_SENZA_TEAM` role. Organizers, judges, and mentors exist only through seeding or direct insertion into the DB.

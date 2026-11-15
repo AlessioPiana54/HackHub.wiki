@@ -1,44 +1,44 @@
 # CI/CD
 
-Pipeline GitHub Actions: `.github/workflows/ci.yml` — **"CI/CD Pipeline"**.
+GitHub Actions pipeline: `.github/workflows/ci.yml` — **"CI/CD Pipeline"**.
 
-**Trigger**: `push` e `pull_request` sul branch `main`.
+**Triggers**: `push` and `pull_request` on the `main` branch.
 
 ```mermaid
 graph LR
-    P[push / PR su main] --> B[backend-ci<br/>JDK 21 · mvnw clean verify]
+    P[push / PR on main] --> B[backend-ci<br/>JDK 21 · mvnw clean verify]
     P --> F[frontend-ci<br/>Node 22 · npm ci · test · build prod]
-    B --> D{push su main?}
+    B --> D{push on main?}
     F --> D
-    D -->|sì| DP[docker-publish<br/>build & push su GHCR]
-    D -->|no: PR| X[fine]
+    D -->|yes| DP[docker-publish<br/>build & push to GHCR]
+    D -->|no: PR| X[end]
 ```
 
-## Job
+## Jobs
 
-### `backend-ci` — Backend: build e test
+### `backend-ci` — Backend: build and test
 - `working-directory: Codice/app`
-- `actions/setup-java@v4` (Temurin 21, cache Maven)
-- `chmod +x mvnw` → `./mvnw clean verify` (compilazione, test JUnit, report di coverage JaCoCo)
+- `actions/setup-java@v4` (Temurin 21, Maven cache)
+- `chmod +x mvnw` → `./mvnw clean verify` (compilation, JUnit tests, JaCoCo coverage report)
 
 ### `frontend-ci` — Frontend: build
 - `working-directory: Codice/frontend`
-- `actions/setup-node@v4` (Node **22**, cache npm su `package-lock.json`)
+- `actions/setup-node@v4` (Node **22**, npm cache on `package-lock.json`)
 - `npm ci`
 - `npm test -- --watch=false --browsers=ChromeHeadless`
 - `npm run build -- --configuration production`
 
-### `docker-publish` — immagini Docker
+### `docker-publish` — Docker images
 - `needs: [backend-ci, frontend-ci]`
-- solo se `github.ref == 'refs/heads/main' && github.event_name == 'push'`
-- permessi: `contents: read`, `packages: write`
-- login su `ghcr.io` con `GITHUB_TOKEN`
-- l'owner del repository viene convertito in minuscolo (richiesto da GHCR)
-- `docker/build-push-action@v6`, due tag per immagine:
-  - `ghcr.io/<owner>/hackhub-backend:latest` e `:<sha del commit>`
-  - `ghcr.io/<owner>/hackhub-frontend:latest` e `:<sha del commit>`
+- only if `github.ref == 'refs/heads/main' && github.event_name == 'push'`
+- permissions: `contents: read`, `packages: write`
+- login to `ghcr.io` with `GITHUB_TOKEN`
+- the repository owner is converted to lowercase (required by GHCR)
+- `docker/build-push-action@v6`, two tags per image:
+  - `ghcr.io/<owner>/hackhub-backend:latest` and `:<commit sha>`
+  - `ghcr.io/<owner>/hackhub-frontend:latest` and `:<commit sha>`
 
-## Note
-- Il tag con lo SHA del commit permette di risalire all'immagine esatta di una versione e di tornare indietro; `latest` punta sempre all'ultimo push su `main`.
-- La pipeline non esegue alcun deploy: pubblica solo le immagini, che si possono usare per esempio su Kubernetes al posto di quelle costruite in locale.
-- Node 22 è usato sia in CI sia nel Dockerfile del frontend.
+## Notes
+- The commit-SHA tag lets you trace the exact image of a version and roll back; `latest` always points to the last push on `main`.
+- The pipeline does not deploy anything: it only publishes the images, which can be used for example on Kubernetes instead of locally built ones.
+- Node 22 is used both in CI and in the frontend Dockerfile.

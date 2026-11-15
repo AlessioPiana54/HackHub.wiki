@@ -1,26 +1,26 @@
 ### [🏠 Home](Home)
 
-**Concetti**
-- [Panoramica e funzionalità](Panoramica-e-Funzionalità)
-- [Ruoli e permessi](Ruoli-e-Permessi)
-- [Ciclo di vita hackathon](Ciclo-di-Vita-Hackathon)
-- [Flussi funzionali](Flussi-Funzionali)
-- [Glossario](Glossario)
+**Concepts**
+- [Overview and features](Overview-and-Features)
+- [Roles and permissions](Roles-and-Permissions)
+- [Hackathon lifecycle](Hackathon-Lifecycle)
+- [Functional flows](Functional-Flows)
+- [Glossary](Glossary)
 
 **Backend**
-- [Architettura](Architettura)
-- [Dominio e database](Modello-di-Dominio-e-Database)
-- [API REST](API-REST)
-- [Sicurezza](Sicurezza-e-Autenticazione)
-- [Validazione ed errori](Validazione-e-Gestione-Errori)
+- [Architecture](Architecture)
+- [Domain and database](Domain-Model-and-Database)
+- [REST API](REST-API)
+- [Security](Security-and-Authentication)
+- [Validation and errors](Validation-and-Error-Handling)
 
 **Frontend**
-- [Frontend Angular](Frontend-Angular)
+- [Angular frontend](Angular-Frontend)
 
-**Operatività**
-- [Configurazione](Configurazione)
-- [Installazione locale](Installazione-e-Sviluppo-Locale)
-- [Deploy](Deploy)
+**Operations**
+- [Configuration](Configuration)
+- [Local installation](Installation-and-Local-Development)
+- [Deployment](Deployment)
 - [CI/CD](CI-CD)
-- [Test](Test)
-- [Scelte di progetto](Scelte-di-Progetto-e-Note)
+- [Testing](Testing)
+- [Design decisions](Design-Decisions-and-Notes)

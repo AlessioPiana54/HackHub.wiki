@@ -1,1 +1,1 @@
-HackHub — documentazione basata sul codice del branch `main` · [Repository](https://github.com/AlessioPiana54/HackHub) · Licenza: vedi `LICENSE`
+HackHub — documentation based on the code of the `main` branch · [Repository](https://github.com/AlessioPiana54/HackHub) · License: see `LICENSE`
